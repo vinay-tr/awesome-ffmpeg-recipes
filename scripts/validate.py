@@ -173,6 +173,8 @@ def main(argv: list[str]) -> int:
     video = wav = srt = None
     if do_smoke:
         os.environ.setdefault("AV_LOG_FORCE_NOCOLOR", "1")
+        version = subprocess.run(["ffmpeg", "-version"], capture_output=True, text=True, check=True)
+        print(version.stdout.partition("\n")[0], flush=True)
         video, wav, srt = build_fixtures(tmpdir)
 
     failed = 0
